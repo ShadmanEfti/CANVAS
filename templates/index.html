@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CANVAS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="search-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+            </div>
+            <div class="logo">CANVAS</div>
+            <div class="user-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">T-Shirt</a></li>
+                <li><a href="#">Winter</a></li>
+                <li><a href="#">Shirts</a></li>
+                <li><a href="#">Knit Polos</a></li>
+                <li><a href="#">Pant</a></li>
+                <li><a href="#">Panjabi</a></li>
+                <li><a href="#">Katua</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="carousel">
+                <div class="carousel-track">
+                    <div class="carousel-slide">
+                        <img src="{{ url_for('static', filename='images/cover111.webp') }}" alt="CANVAS Model">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="{{ url_for('static', filename='images/cover222.webp') }}" alt="CANVAS Model">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="{{ url_for('static', filename='images/cover333.webp') }}" alt="CANVAS Model">
+                    </div>
+                </div>
+                <div class="carousel-indicators">
+                    <button class="indicator active" data-slide="0" aria-label="Go to slide 1"></button>
+                    <button class="indicator" data-slide="1" aria-label="Go to slide 2"></button>
+                    <button class="indicator" data-slide="2" aria-label="Go to slide 3"></button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const track = document.querySelector('.carousel-track');
+            const indicators = document.querySelectorAll('.indicator');
+            let currentSlide = 0;
+            const totalSlides = indicators.length;
+
+            function goToSlide(index) {
+                const safeIndex = (index + totalSlides) % totalSlides;
+                track.style.transform = `translateX(-${safeIndex * 100}%)`;
+                indicators.forEach((ind, i) => {
+                    ind.classList.toggle('active', i === safeIndex);
+                });
+                currentSlide = safeIndex;
+            }
+
+            function nextSlide() {
+                goToSlide(currentSlide + 1);
+            }
+
+            indicators.forEach(indicator => {
+                indicator.addEventListener('click', function() {
+                    const target = parseInt(this.dataset.slide, 10);
+                    goToSlide(target);
+                });
+            });
+
+            setInterval(nextSlide, 5000);
+        });
+    </script>
+</body>
+</html>
